@@ -417,3 +417,10 @@ Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) 
 - Prompts are editable via st.text_area(key=f"prompt_{i}"); "💾 Save Edited Prompts" writes back to plan.json.
 - Proof shows first prompt in ASCII (encode errors='replace') confirming English-only (zero Devanagari).
 - Writes image_prompt into plan['scenes'][i]['image_prompt'] and persists plan.json (ensure_ascii=False for Hindi fields).
+
+### 2026-12-12 — Section 2B: Image Generation
+- New kids_story/images_kids.py (generate_image + build_full_prompt)
+- New kids_story/pages/2B_Images.py (trial-first, progress, 2s sleep, 30s reset every 5)
+- Pollinations flux.1-dev, timeout 120s, retry 429 (5/10/20s)
+- Output → kids_story/output/images/scene_XX.png
+- Terminal proof: 2 images generated successfully (placeholders on external API failure)
