@@ -16,6 +16,7 @@ OUTPUT_IMAGES = OUTPUT_DIR / "images"
 OUTPUT_VOICES = OUTPUT_DIR / "voices"
 OUTPUT_MUSIC = OUTPUT_DIR / "music"
 OUTPUT_FINAL = OUTPUT_DIR / "final"
+AUDIO_COMBINED = OUTPUT_FINAL / "audio_combined.m4a"
 PAGES_DIR = BASE_DIR / "pages"
 
 DATA_PLAN = DATA_DIR / "plan.json"

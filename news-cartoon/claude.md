@@ -431,3 +431,11 @@ Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) 
 - Validates bgm.mp3 in output/music/
 - No TTS generation, no ElevenLabs API — pure validation
 - Optional mutagen for duration display; falls back gracefully if not installed
+
+### 2026-12-12 — Section 4A: Audio Assembly
+- New kids_story/audio_kids.py (build_audio_track, get_duration)
+- New kids_story/pages/4A_Audio.py (UI with progress, timing table, audio preview)
+- Uses pydub (or ffmpeg fallback) for mixing
+- Output: kids_story/output/final/audio_combined.m4a
+- Timing: voice at scene_start + 0.4s; next scene at voice_end + 0.7s; music 25% + 3s fade-out
+- Terminal proof: dummy 3-scene test produced ~17s combined audio
