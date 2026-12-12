@@ -1,0 +1,99 @@
+"""Kids Story Studio — Section 2A: Image Prompt Builder.
+
+Builds English image prompts from plan.json (no image API calls here).
+All paths resolved from config_kids.py.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import streamlit as st
+
+# Resolve config relative to this file (pages/ -> kids_story/ config_kids.py)
+CONFIG_DIR = Path(__file__).resolve().parent.parent
+if str(CONFIG_DIR) not in sys.path:
+    sys.path.insert(0, str(CONFIG_DIR))
+
+from config_kids import (
+    CHARACTER_BIBLE_ROBOT,
+    CHARACTER_BIBLE_SITARA,
+    DATA_PLAN,
+    STYLE_SUFFIX,
+)
+
+st.set_page_config(page_title="Kids Story Studio — Section 2A", page_icon="🎨", layout="wide")
+
+st.page_link("app.py", label="Back to main", icon="⬅️")
+
+st.title("🎨 Section 2A — Image Prompts")
+st.caption("Build English image prompts from the story plan. No image API calls in this section.")
+
+# ---- Guard: plan must exist and have scenes ----
+if not DATA_PLAN.exists():
+    st.info("⬆️ Complete Section 1 first")
+    st.stop()
+
+try:
+    plan = json.loads(DATA_PLAN.read_text(encoding="utf-8"))
+except Exception as exc:  # noqa: BLE001
+    st.error(f"Could not read plan.json: {exc}")
+    st.stop()
+
+scenes = plan.get("scenes", [])
+if not scenes:
+    st.info("⬆️ Complete Section 1 first")
+    st.stop()
+
+story_title = plan.get("story_title", "Untitled")
+st.caption(f"Plan: {len(scenes)} scenes for '{story_title}'")
+
+# ---- Build English prompts button ----
+if st.button("📝 Build English Prompts", use_container_width=True, type="primary"):
+    for idx, scene in enumerate(scenes):
+        caption = scene.get("caption", scene.get("caption_roman_urdu", f"Scene {idx + 1}"))
+        prompt = (
+            f"CHARACTER LOCK (do not change): {CHARACTER_BIBLE_ROBOT}. "
+            f"{CHARACTER_BIBLE_SITARA}. Keep both characters identical in every scene. "
+            f"Scene: {caption} rendered as a cartoon scene. {STYLE_SUFFIX}. "
+            f"Vertical portrait 9:16 composition."
+        )
+        # image_prompt is ASCII English only
+        scene["image_prompt"] = prompt.encode("ascii", errors="replace").decode("ascii")
+
+    DATA_PLAN.parent.mkdir(parents=True, exist_ok=True)
+    DATA_PLAN.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
+    st.success("✅ English image prompts built and saved to plan.json")
+
+# ---- Re-load plan to reflect any saved edits ----
+try:
+    plan = json.loads(DATA_PLAN.read_text(encoding="utf-8"))
+    scenes = plan.get("scenes", [])
+except Exception as exc:  # noqa: BLE001
+    st.error(f"Could not read plan.json: {exc}")
+    st.stop()
+
+# ---- Editable prompts ----
+for idx, scene in enumerate(scenes):
+    caption = scene.get("caption", scene.get("caption_roman_urdu", f"Scene {idx + 1}"))
+    current_prompt = scene.get("image_prompt", "")
+    st.caption(f"Scene {idx + 1}: {caption}")
+    edited = st.text_area(
+        label=f"prompt_{idx}",
+        value=current_prompt,
+        height=120,
+        key=f"prompt_{idx}",
+    )
+    scene["image_prompt"] = edited
+
+# ---- Save edited prompts ----
+if st.button("💾 Save Edited Prompts", use_container_width=True):
+    DATA_PLAN.parent.mkdir(parents=True, exist_ok=True)
+    DATA_PLAN.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
+    st.success("✅ Edited prompts saved to plan.json")
+
+# ---- Proof: first prompt in ASCII (English-only) ----
+if scenes:
+    first_prompt = scenes[0].get("image_prompt", "")
+    ascii_proof = first_prompt.encode("ascii", errors="replace").decode("ascii")
+    st.success(f"Proof (ASCII, English-only, first prompt):\n{ascii_proof}")

@@ -409,3 +409,11 @@ Separate program. Shares .env (API keys) where sensible. Does NOT import from ne
 ### Session Log
 ### 2026-12-12 — Section B Foundation
 Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) of the new pipeline.
+
+### 2026-12-12 — Section 2A: Image Prompt Builder
+- Added kids_story/pages/2_Image_Prompts.py — builds English image prompts from plan.json (no image API calls).
+- Guard: requires DATA_PLAN to exist with scenes; otherwise shows "⬆️ Complete Section 1 first" and stops.
+- Each prompt prepends CHARACTER_BIBLE_ROBOT + CHARACTER_BIBLE_SITARA character lock + STYLE_SUFFIX + "Vertical portrait 9:16 composition."
+- Prompts are editable via st.text_area(key=f"prompt_{i}"); "💾 Save Edited Prompts" writes back to plan.json.
+- Proof shows first prompt in ASCII (encode errors='replace') confirming English-only (zero Devanagari).
+- Writes image_prompt into plan['scenes'][i]['image_prompt'] and persists plan.json (ensure_ascii=False for Hindi fields).
