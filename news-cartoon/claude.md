@@ -359,28 +359,53 @@ Running on port 8521: **http://localhost:8521**
 
 ## Section B — Kids Story Studio (New Program)
 ### Overview
-(placeholder — to be filled in the next session)
+Kids Story Studio — a faceless, no-voice-over cartoon story generator for a YouTube kids channel. Two fixed characters (Chhota Robot + Sitara), story changes every episode (Tom & Jerry pattern). Pipeline: Master Prompt → Meta (images) → ElevenLabs (voice/music) → Claude Code (assembly).
 
-### Character Bible (English)
-(placeholder)
+### Character Bible (English — for image models)
+- CHHOTA ROBOT: "a small friendly blue-helmet robot with antenna and backpack, big round expressive eyes, cute cartoon style, clean bold outlines, flat colors"
+- SITARA: "a tiny glowing cute yellow star with big expressive eyes, soft warm glow, cartoon style, clean bold outlines, flat colors"
 
 ### Workflow (Master Prompt → Meta → ElevenLabs → Claude)
-(placeholder)
+1. Master Prompt (Claude) produces plan.json — scene captions (Roman Urdu), image_prompts (English), voiceover_text (Hindi/Roman Urdu), duration_sec per scene.
+2. Meta generates images from the English prompts (Character Bible prepended).
+3. ElevenLabs generates voiceover MP3s + background music.
+4. Claude Code assembles final MP4s (16:9 and 9:16) with timing rules.
 
 ### Folder Structure
-(placeholder)
+kids_story/
+  app.py                 (main page — 2 buttons)
+  config_kids.py         (constants: paths, character bible, timing)
+  data/plan.json         (story plan, replaced per episode)
+  output/images/
+  output/voices/
+  output/music/
+  output/final/
+  pages/
+    1_Story_Input.py
+    (future: 2_Images.py, 3_Voice.py, 4_Assembly.py)
 
 ### Timing Rules
-(placeholder)
+- Each scene duration: from plan.json duration_sec.
+- Voiceover starts 0.4s after scene start.
+- Scene changes 0.7s after voice ends.
+- Cross-dissolve between scenes: 0.5s.
+- Music volume: 25% under voiceover; 3s fade-out at end.
+- Subscribe card: last scene (6.5s for 16:9, 2.2s for 30s reel).
+- Aspect ratios: 16:9 (1920x1080) and 9:16 (1080x1920).
+- Subtitles: Roman Urdu (large, bottom-safe for 9:16).
 
 ### Output Folders
-(placeholder)
+- kids_story/output/images/  → scene_01.png ... scene_06.png
+- kids_story/output/voices/  → vo_01.mp3 ... vo_06.mp3 + subscribe.mp3
+- kids_story/output/music/   → bgm.mp3
+- kids_story/output/final/   → final_16x9.mp4, final_9x16.mp4
 
 ### How to Run
-(placeholder)
+streamlit run kids_story/app.py
 
 ### Relationship to GTAClips
-(placeholder)
+Separate program. Shares .env (API keys) where sensible. Does NOT import from news_cartoon/ — independent code. Same Streamlit conventions (single vertical flow, no st.tabs).
 
 ### Session Log
-(empty for now — future sessions will append here)
+### 2026-12-12 — Section B Foundation
+Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) of the new pipeline.
