@@ -368,7 +368,7 @@ Kids Story Studio — a faceless, no-voice-over cartoon story generator for a Yo
 ### Workflow (Master Prompt → Meta → ElevenLabs → Claude)
 1. Master Prompt (Claude) produces plan.json — scene captions (Roman Urdu), image_prompts (English), voiceover_text (Hindi/Roman Urdu), duration_sec per scene.
 2. Meta generates images from the English prompts (Character Bible prepended).
-3. ElevenLabs generates voiceover MP3s + background music.
+3. ElevenLabs generates voiceover MP3s + background music (user downloads manually).
 4. Claude Code assembles final MP4s (16:9 and 9:16) with timing rules.
 
 ### Folder Structure
@@ -424,3 +424,10 @@ Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) 
 - Replaced kids_story/pages/2B_Images.py with "Import Images from Meta" validation page
 - Python's role: COMPILATION ONLY (images + voices + music → MP4)
 - Section 2A (English prompt builder) remains — user copies prompts into Meta
+
+### 2026-12-12 — Section 3: Voice & Music Import
+- New kids_story/pages/3_Voice.py
+- Validates vo_01.mp3…vo_N.mp3 + subscribe.mp3 in output/voices/
+- Validates bgm.mp3 in output/music/
+- No TTS generation, no ElevenLabs API — pure validation
+- Optional mutagen for duration display; falls back gracefully if not installed
