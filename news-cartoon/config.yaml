@@ -1,0 +1,45 @@
+app:
+  name: "news-cartoon"
+  version: "0.1.0"
+
+news:
+  topic: "technology"
+  query: "Donald Trump technology"
+  country: "us"
+  limit: 3
+  language: "en"
+
+nvidia:
+  api_key_env: "NVIDIA_API_KEY"
+  base_url: "https://integrate.api.nvidia.com/v1"
+  chat_model: "nvidia/nemotron-3.5-bolt-e4b"
+  image_model: ""
+
+tts:
+  provider: "edge-tts"
+  voice_chacha: "en-GB-RyanNeural"
+  voice_chintu: "en-GB-SoniaNeural"
+  output_format: "mp3"
+
+video:
+  width: 1080
+  height: 1920
+  fps: 24
+  codec: "libx264"
+  audio_codec: "aac"
+
+characters:
+  - name: "Chacha Khabri"
+    role: "serious news anchor"
+    voice: "en-GB-RyanNeural"
+    fixed_description: "elderly South Asian man, serious expression, wearing glasses and a waistcoat, cartoon style, flat colors, thick black outlines"
+  - name: "Chintu"
+    role: "mischievous sidekick"
+    voice: "en-GB-SoniaNeural"
+    fixed_description: "young South Asian boy, mischievous grin, wearing a colorful t-shirt and cap, cartoon style, flat colors, thick black outlines"
+
+output:
+  audio_dir: "output/audio"
+  images_dir: "output/images"
+  videos_dir: "output/videos"
+  temp_dir: "temp"

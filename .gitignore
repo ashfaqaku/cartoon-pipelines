@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.env
+.env.local
+.env.*.local
+
+# Output / data / temp (do not commit API keys or generated media)
+output/
+data/
+temp/
+.streamlit/secrets.toml
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+streamlit_output.log
