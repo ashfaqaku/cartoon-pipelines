@@ -110,7 +110,16 @@ with st.expander("🎙️ Batch Prompt for ElevenLabs (all scenes + subscribe)",
         "Each [SCENE N] block becomes a separate entry in ElevenLabs."
     )
 
-    batch_lines = []
+    # ---- Voiceover-only instruction (prevent AI from generating images/video) ----
+    batch_lines = [
+        "# ==== IMPORTANT ==== #",
+        "# Your job is ONLY voiceover / text-to-speech generation.",
+        "# Do NOT generate images, do NOT generate video, do NOT create visual assets.",
+        "# Each [SCENE N] block is a separate voiceover segment to generate as audio MP3s.",
+        "# Ignore any image_prompt fields — they are not part of this task.",
+        "# ===================== #",
+        "",
+    ]
     for idx, scene in enumerate(scenes):
         scene_no = idx + 1
         voiceover = scene.get("voiceover_text_hindi_roman_urdu") or scene.get(
