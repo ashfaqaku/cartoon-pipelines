@@ -17,6 +17,8 @@ OUTPUT_VOICES = OUTPUT_DIR / "voices"
 OUTPUT_MUSIC = OUTPUT_DIR / "music"
 OUTPUT_FINAL = OUTPUT_DIR / "final"
 AUDIO_COMBINED = OUTPUT_FINAL / "audio_combined.m4a"
+FINAL_16X9 = OUTPUT_FINAL / "final_16x9.mp4"
+FINAL_9X16 = OUTPUT_FINAL / "final_9x16.mp4"
 PAGES_DIR = BASE_DIR / "pages"
 
 DATA_PLAN = DATA_DIR / "plan.json"
