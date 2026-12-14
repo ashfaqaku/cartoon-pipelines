@@ -439,3 +439,10 @@ Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) 
 - Output: kids_story/output/final/audio_combined.m4a
 - Timing: voice at scene_start + 0.4s; next scene at voice_end + 0.7s; music 25% + 3s fade-out
 - Terminal proof: dummy 3-scene test produced ~17s combined audio
+
+### 2026-12-14 — Section 4B: Video Assembly
+- New kids_story/video_kids.py (moviepy 1.0.3, PIL-rendered subtitles since ImageMagick unavailable, ANTIALIAS shim)
+- New kids_story/pages/4B_Video.py
+- Added FINAL_16X9 / FINAL_9X16 to config_kids.py
+- 9:16 initial 48-byte failure was a cut-off background run, NOT a code bug — foreground rebuild produced a valid 130KB file
+- ffprobe: final_16x9.mp4 = 1920x1080 h264 aac 16.5s; final_9x16.mp4 = 1080x1920 h264 aac 16.5s
