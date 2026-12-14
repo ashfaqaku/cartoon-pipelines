@@ -73,24 +73,90 @@ except Exception as exc:  # noqa: BLE001
     st.error(f"Could not read plan.json: {exc}")
     st.stop()
 
-# ---- Editable prompts ----
+# ---- Meta image prompts (one per scene) ----
+st.divider()
+st.subheader("🖼️ Meta Image Prompts (one per scene)")
+st.caption("Each prompt is English-only (ASCII). Copy any prompt into Meta (one prompt = one image).")
+
 for idx, scene in enumerate(scenes):
     caption = scene.get("caption", scene.get("caption_roman_urdu", f"Scene {idx + 1}"))
     current_prompt = scene.get("image_prompt", "")
-    st.caption(f"Scene {idx + 1}: {caption}")
-    edited = st.text_area(
-        label=f"prompt_{idx}",
-        value=current_prompt,
-        height=120,
-        key=f"prompt_{idx}",
-    )
-    scene["image_prompt"] = edited
+
+    col1, col2 = st.columns([4, 1])
+    with col1:
+        st.caption(f"Scene {idx + 1}: {caption}")
+        edited = st.text_area(
+            label=f"prompt_{idx}",
+            value=current_prompt,
+            height=120,
+            key=f"prompt_{idx}",
+        )
+        scene["image_prompt"] = edited
+    with col2:
+        st.code(edited, language=None)
 
 # ---- Save edited prompts ----
 if st.button("💾 Save Edited Prompts", use_container_width=True):
     DATA_PLAN.parent.mkdir(parents=True, exist_ok=True)
     DATA_PLAN.write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
     st.success("✅ Edited prompts saved to plan.json")
+
+# ---- Batch Prompt for ElevenLabs (all scenes + subscribe in one paste) ----
+st.divider()
+with st.expander("🎙️ Batch Prompt for ElevenLabs (all scenes + subscribe)", expanded=False):
+    st.info(
+        "Copy this whole block and paste it into ElevenLabs Studio (or Text to Speech). "
+        "All scenes + subscribe are included — one paste = all voices generated (saves credits). "
+        "Each [SCENE N] block becomes a separate entry in ElevenLabs."
+    )
+
+    batch_lines = []
+    for idx, scene in enumerate(scenes):
+        scene_no = idx + 1
+        voiceover = scene.get("voiceover_text_hindi_roman_urdu") or scene.get(
+            "voiceover_text", ""
+        )
+        batch_lines.append(f"[SCENE {scene_no}]")
+        batch_lines.append(voiceover.strip())
+        batch_lines.append("")
+
+    # Subscribe block
+    batch_lines.append("[SUBSCRIBE]")
+    batch_lines.append(
+        "अगर आपको कहानी पसंद आई, तो चैनल को सब्सक्राइब करें, लाइक करें, "
+        "और बेल आइकन दबाएँ। मिलते हैं अगली कहानी में।"
+    )
+
+    batch_text = "\n".join(batch_lines)
+
+    st.code(batch_text, language=None)
+
+    # Editable batch text (optional tweak before copying)
+    edited_batch = st.text_area(
+        label="batch_prompt",
+        value=batch_text,
+        height=220,
+        key="batch_prompt",
+    )
+
+    st.button("📋 Copy Batch Prompt", use_container_width=True, disabled=True)
+    st.caption(
+        "Tip: Click the copy button (📋) in the top-right corner of the code block above, "
+        "then paste into ElevenLabs Studio."
+    )
+
+    with st.expander("How to use in ElevenLabs"):
+        st.markdown(
+            """
+1. Open ElevenLabs → Studio (or Projects).
+2. Create a new project.
+3. Paste the batch text — each `[SCENE N]` block becomes a separate entry.
+4. Select a Hindi voice (e.g. `hi-IN-MadhurNeural` or an ElevenLabs Hindi voice).
+5. Generate all → download each scene as `vo_01.mp3` … `vo_06.mp3`.
+6. Save to `kids_story/output/voices/`.
+7. Subscribe block → `subscribe.mp3`.
+            """
+        )
 
 # ---- Proof: first prompt in ASCII (English-only) ----
 if scenes:

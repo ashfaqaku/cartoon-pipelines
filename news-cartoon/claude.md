@@ -446,3 +446,11 @@ Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) 
 - Added FINAL_16X9 / FINAL_9X16 to config_kids.py
 - 9:16 initial 48-byte failure was a cut-off background run, NOT a code bug — foreground rebuild produced a valid 130KB file
 - ffprobe: final_16x9.mp4 = 1920x1080 h264 aac 16.5s; final_9x16.mp4 = 1080x1920 h264 aac 16.5s
+
+### 2026-12-14 — Section 2A enhanced: Copy buttons + ElevenLabs batch prompt
+- Meta prompts now shown in st.code() with built-in copy button (top-right) next to each editable text area
+- Editable text areas kept for tweaking prompts before saving
+- New: "Batch Prompt for ElevenLabs" expander — all 6 scenes + subscribe in one block
+- Format: [SCENE 1]…[SCENE 6] + [SUBSCRIBE] — paste once into ElevenLabs Studio (saves credits)
+- Batch text shown in st.code() with built-in copy button; editable text_area for optional tweaks
+- Meta prompts remain one-per-scene (Meta limitation: one prompt = one image)
