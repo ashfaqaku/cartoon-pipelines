@@ -48,6 +48,80 @@ story_title = plan.get("story_title", "Untitled")
 num_scenes = len(scenes)
 st.caption(f"Plan: {num_scenes} scenes for '{story_title}'")
 
+# ===========================================================================
+# Part 0 — Voice Prompt for ElevenLabs
+# ===========================================================================
+st.divider()
+st.subheader("🎙️ Voice Prompt for ElevenLabs")
+
+if "voice_prompt_text" not in st.session_state:
+    st.session_state["voice_prompt_text"] = ""
+
+st.info(
+    "Build a single batch prompt containing ALL scenes + subscribe. "
+    "Copy it once and paste into ElevenLabs Studio — one paste = all voices (saves credits). "
+    "The instruction block at the top tells the AI to do ONLY voiceover (no images/video)."
+)
+
+if st.button("📝 Generate Voice Prompt", use_container_width=True, type="primary"):
+    voice_lines = [
+        "# ==== IMPORTANT ==== #",
+        "# Your job is ONLY voiceover / text-to-speech generation.",
+        "# Do NOT generate images, do NOT generate video, do NOT create visual assets.",
+        "# Each [SCENE N] block is a separate voiceover segment to generate as audio MP3s.",
+        "# Ignore any image_prompt fields — they are not part of this task.",
+        "# ===================== #",
+        "",
+    ]
+    for idx, scene in enumerate(scenes):
+        scene_no = idx + 1
+        voiceover = scene.get("voiceover_text_hindi_roman_urdu") or scene.get(
+            "voiceover_text", ""
+        )
+        voice_lines.append(f"[SCENE {scene_no}]")
+        voice_lines.append(voiceover.strip())
+        voice_lines.append("")
+
+    # Subscribe block
+    voice_lines.append("[SUBSCRIBE]")
+    voice_lines.append(
+        "अगर आपको कहानी पसंद आई, तो चैनल को सब्सक्राइब करें, लाइक करें, "
+        "और बेल आइकन दबाएँ। मिलते हैं अगली कहानी में।"
+    )
+
+    st.session_state["voice_prompt_text"] = "\n".join(voice_lines)
+    st.success("✅ Voice prompt generated.")
+
+if st.session_state.get("voice_prompt_text"):
+    voice_prompt_text = st.session_state["voice_prompt_text"]
+    st.code(voice_prompt_text, language=None)
+
+    # Editable voice prompt (optional tweak before copying)
+    edited_voice = st.text_area(
+        label="voice_prompt",
+        value=voice_prompt_text,
+        height=220,
+        key="voice_prompt_editable",
+    )
+    st.session_state["voice_prompt_text"] = edited_voice
+
+    st.caption(
+        "Tip: Click the copy button (📋) in the top-right corner of the code box above, "
+        "then paste into ElevenLabs Studio."
+    )
+
+    with st.expander("How to use in ElevenLabs"):
+        st.markdown(
+            """
+1. Click the copy button (top-right of the code box).
+2. Open ElevenLabs → Studio (or Text to Speech).
+3. Paste the whole text — the instruction block tells the AI to do ONLY voiceover.
+4. Select a Hindi voice (e.g. `hi-IN-MadhurNeural` or an ElevenLabs Hindi voice).
+5. Generate all → download each scene as `vo_01.mp3` … `vo_06.mp3` + `subscribe.mp3`.
+6. Save to `kids_story/output/voices/`.
+            """
+        )
+
 # Duration helper (optional mutagen)
 def get_duration_seconds(path: Path) -> str:
     try:

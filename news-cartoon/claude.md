@@ -454,3 +454,10 @@ Created kids_story/ skeleton, main page with 2 buttons, Section 1 (Story Input) 
 - Format: [SCENE 1]…[SCENE 6] + [SUBSCRIBE] — paste once into ElevenLabs Studio (saves credits)
 - Batch text shown in st.code() with built-in copy button; editable text_area for optional tweaks
 - Meta prompts remain one-per-scene (Meta limitation: one prompt = one image)
+
+### 2026-12-14 — Voice prompt moved to Section 3
+- Removed "Batch Prompt for ElevenLabs" expander from Section 2A (2_Image_Prompts.py)
+- Section 2A now = Meta image prompts only (editable text areas + st.code copy buttons + Save Edited Prompts)
+- Section 3 (3_Voice.py) now has "Voice Prompt for ElevenLabs" at top: Generate button builds batch text from plan.json, stored in st.session_state, shown in st.code() with built-in copy button + editable text_area
+- Instruction block preserved (only voiceover, no images/video)
+- Existing voice/music validation (Check Voice Files, Check Music File, Overall Readiness) kept below
